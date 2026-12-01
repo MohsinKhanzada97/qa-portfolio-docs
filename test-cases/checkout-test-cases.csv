@@ -1,0 +1,16 @@
+ID,Module,Title,Priority,Type,Preconditions,Steps,Test Data,Expected Result,Automated
+TC-CHK-001,Checkout,Complete an order with valid details,Critical,Positive,Product in cart,"1. Open cart 2. Click Checkout 3. Fill first name, last name, postal code 4. Continue 5. Finish",Test / User / 75500,Order confirmation page with 'Thank you for your order!',Yes
+TC-CHK-002,Checkout,First name is required,High,Negative,At checkout form,1. Leave first name empty 2. Fill other fields 3. Continue,- / User / 75500,Error: First Name is required,Yes
+TC-CHK-003,Checkout,Last name is required,High,Negative,At checkout form,1. Leave last name empty 2. Continue,Test / - / 75500,Error: Last Name is required,Yes
+TC-CHK-004,Checkout,Postal code is required,High,Negative,At checkout form,1. Leave postal code empty 2. Continue,Test / User / -,Error: Postal Code is required,Yes
+TC-CHK-005,Checkout,Order summary shows correct item total,High,Positive,Two products in cart,1. Proceed to overview 2. Add item prices,Backpack + Bike Light,Item total equals the sum of the item prices,No
+TC-CHK-006,Checkout,Tax and total are calculated,Medium,Positive,At overview page,1. Check tax and total,-,Total = item total + tax,No
+TC-CHK-007,Checkout,Cancel checkout,Medium,Positive,At checkout form,1. Click Cancel,-,User returns to the cart with items intact,No
+TC-CHK-008,Checkout,Very long text in name fields,Low,Boundary,At checkout form,1. Enter 256 characters in first name 2. Continue,256 chars,Input is handled without a broken page,No
+TC-CHK-009,Checkout,Special characters in fields,Low,Negative,At checkout form,1. Enter <script> or symbols 2. Continue,<b>test</b>,Text is not interpreted as HTML,No
+TC-CHK-010,Checkout,Cart is cleared after order,Medium,Positive,Order completed,1. Click Back Home 2. Check cart badge,-,Cart is empty,No
+TC-CHK-011,Checkout,Out-of-stock product cannot be added to the cart,High,Negative,Shop with stock management; product stock = 0,1. Open the product with 0 stock 2. Try to add it to the cart,Product with 0 stock,Add to cart is disabled or a clear 'Out of stock' message is shown; cart is unchanged,No
+TC-CHK-012,Checkout,Stock reaches zero while the item is already in the cart,High,Negative,Item in cart; another user buys the last unit,1. Another user buys the last unit 2. Original user clicks Checkout and tries to pay,Last unit sold,Checkout is blocked with a message that the item is no longer available; no payment is taken,No
+TC-CHK-013,Checkout,Two users try to buy the last unit at the same time,High,Concurrency,Product has 1 unit in stock,1. User A and user B both add it 2. Both press Pay at about the same time,1 unit in stock,Only one order succeeds; the other user gets an out-of-stock message and is not charged,No
+TC-CHK-014,Checkout,Cancel from the order overview page,Medium,Positive,At the overview step,1. Click Cancel,-,User returns to the products page; cart items are kept,No
+TC-CHK-015,Checkout,Refresh or Back on the confirmation page does not create a second order,High,Negative,Order just completed,1. Refresh the confirmation page 2. Press Back and try to Finish again,-,No duplicate order is created; the user is not charged twice,No

@@ -1,0 +1,22 @@
+ID,Module,Title,Priority,Type,Request,Test Data,Expected Result,Automated
+API-001,Users,Get an existing user,High,Positive,GET /users/{id},valid id,200 OK; body has id and expected fields; response time acceptable,No
+API-002,Users,Get a user that does not exist,High,Negative,GET /users/{id},id that does not exist,404 Not Found with an error message,No
+API-003,Users,Get a user with an invalid id format,Medium,Negative,GET /users/{id},id = abc,400 Bad Request (or documented behaviour),No
+API-004,Users,List users with pagination,Medium,Positive,GET /users?page=1,page 1 and page 2,200 OK; page size respected; pages differ,No
+API-005,Users,Create a user with valid data,High,Positive,POST /users,valid JSON body,201 Created; response contains the new id; data matches the request,No
+API-006,Users,Create a user with a missing required field,High,Negative,POST /users,body without a required field,400 Bad Request; message names the missing field,No
+API-007,Users,Create a user with the wrong data type,Medium,Negative,POST /users,age as text,400 Bad Request,No
+API-008,Users,Create a user with a duplicate unique field,Medium,Negative,POST /users,existing email,409 Conflict or 400 with a clear message,No
+API-009,Users,Update a user (full),Medium,Positive,PUT /users/{id},valid body,200 OK; changes are returned by a following GET,No
+API-010,Users,Partially update a user,Medium,Positive,PATCH /users/{id},one changed field,200 OK; only that field changes,No
+API-011,Users,Delete a user,Medium,Positive,DELETE /users/{id},valid id,204 No Content (or 200); a following GET returns 404,No
+API-012,Auth,Request without an auth token,High,Security,GET /users (protected),no token,401 Unauthorized,No
+API-013,Auth,Request with an invalid or expired token,High,Security,GET /users (protected),bad token,401 Unauthorized,No
+API-014,Auth,Access another user's data,High,Security,GET /users/{other id},token of a normal user,403 Forbidden (not the other user's data),No
+API-015,Validation,Very long string in a text field,Low,Boundary,POST /users,1000+ characters,Rejected with 400 or truncated as documented,No
+API-016,Validation,Special characters and script text,Low,Security,POST /users,<script>alert(1)</script>,Stored or returned safely (not executed),No
+API-017,Headers,Wrong content type,Low,Negative,POST /users,Content-Type text/plain,415 Unsupported Media Type or 400,No
+API-018,Performance,Response time of a normal GET,Low,Non-functional,GET /users/{id},valid id,Responds within the agreed limit (for example under 1 second),No
+API-019,Users,Page number beyond the last page,Low,Boundary,GET /users?page=9999,very large page,200 OK with an empty list (or documented behaviour); no server error,No
+API-020,Users,Response structure and data types,Medium,Positive,GET /users/{id},valid id,"Fields exist with the documented types (id is a number, email is a string); no unexpected nulls",No
+API-021,Users,HTTP method not allowed,Low,Negative,DELETE /users (collection),-,405 Method Not Allowed with an Allow header (or documented behaviour),No

@@ -1,0 +1,11 @@
+ID,Module,Title,Priority,Type,Preconditions,Steps,Test Data,Expected Result,Automated
+TC-CART-001,Cart,Add one product,High,Positive,User logged in,1. Click Add to cart on a product,Backpack,Button changes to Remove; cart badge shows 1,Yes
+TC-CART-002,Cart,Add multiple products,High,Positive,User logged in,1. Add two different products,Backpack + Bike Light,Badge shows 2; both appear in the cart,Yes
+TC-CART-003,Cart,Remove product from product list,Medium,Positive,One product in cart,1. Click Remove on the product,Backpack,Badge disappears; cart is empty,Yes
+TC-CART-004,Cart,Remove product inside the cart,Medium,Positive,One product in cart,1. Open cart 2. Click Remove,Backpack,Item is removed from the list,Yes
+TC-CART-005,Cart,Cart contents persist when navigating,Medium,Positive,Product added,1. Open cart 2. Click Continue Shopping 3. Open cart again,Backpack,Same items remain,No
+TC-CART-006,Cart,Cart price matches product price,High,Positive,Product added,1. Compare price on list with price in cart,Backpack,Prices are identical,No
+TC-CART-007,Cart,Checkout with empty cart,Medium,Negative,Cart empty,1. Open cart 2. Click Checkout,-,Checkout is blocked or a message says the cart is empty (if an empty order can be placed - log a bug),No
+TC-CART-008,Cart,Cart after logout and login,Low,Positive,Product added,1. Logout 2. Login again 3. Open cart,standard_user,Cart contents match the product requirement (kept after login or cleared); confirm the expected behaviour with the product owner,No
+TC-CART-009,Cart,Cart contents survive a page refresh,Medium,Positive,Product added,1. Refresh the cart page,Backpack,Items are still in the cart (or behaviour matches the requirement),No
+TC-CART-010,Cart,Remove all items one by one,Low,Positive,Three products in cart,1. Open cart 2. Remove each item,3 products,Cart becomes empty; badge disappears; total is not shown or is zero,No

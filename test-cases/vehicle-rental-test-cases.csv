@@ -1,0 +1,23 @@
+ID,Module,Title,Priority,Type,Preconditions,Steps,Test Data,Expected Result,Automated
+VR-001,Search,Search available vehicles for valid dates,High,Positive,User on search page,1. Choose pick-up location 2. Choose pick-up and return dates 3. Search,Valid location and dates,Available vehicles are listed with prices for the selected dates,No
+VR-002,Search,Return date before pick-up date,High,Negative,User on search page,1. Choose a return date earlier than pick-up 2. Search,Return < pick-up,Validation message; no search is run,No
+VR-003,Search,Pick-up date in the past,High,Negative,User on search page,1. Choose yesterday as pick-up 2. Search,Past date,Past dates are blocked or a message is shown,No
+VR-004,Search,Rental of one day (minimum),Medium,Boundary,User on search page,1. Choose a 1-day rental 2. Search,1 day,Price for 1 day is shown correctly,No
+VR-005,Search,Very long rental (maximum),Medium,Boundary,User on search page,1. Choose the longest allowed rental 2. Search,Maximum days,Price is correct or a limit message is shown,No
+VR-006,Pricing,Total price equals daily rate x days plus extras and tax,High,Positive,Vehicle selected,1. Add an extra (for example child seat) 2. Compare the total,2 days + 1 extra,Total matches the price breakdown,No
+VR-007,Pricing,Price is the same on the list and at checkout,High,Positive,Vehicle selected,1. Note the list price 2. Go to checkout,-,Prices match; any change is explained to the user,No
+VR-008,Booking,Book a vehicle with valid details and payment,Critical,Positive,Vehicle selected,1. Enter driver details 2. Pay with a test card 3. Confirm,Valid driver details + test card,Booking is confirmed; reference number and email are sent,No
+VR-009,Booking,Driver below the minimum age,High,Negative,At driver details,1. Enter a date of birth below the minimum age 2. Continue,Under minimum age,Booking is blocked with a clear message,No
+VR-010,Booking,Expired driving licence,High,Negative,At driver details,1. Enter an expired licence date 2. Continue,Expired date,Booking is blocked or flagged,No
+VR-011,Booking,Payment fails,High,Negative,At payment,1. Pay with a declined test card,Declined test card,Error shown; no booking is created; user can retry,No
+VR-012,Booking,Same vehicle and dates booked twice,High,Negative,One booking exists,1. Try to book the same vehicle for the same dates in another session,Same vehicle and dates,Second booking is rejected (no double booking),No
+VR-013,Modify,Extend a rental,High,Positive,Active booking,1. Choose Extend 2. Select a new return date 3. Pay the difference,+2 days,Return date and total are updated; extra charge is correct,No
+VR-014,Modify,Extend when the vehicle is booked by someone else,Medium,Negative,Active booking and a later reservation,1. Try to extend into the other reservation,-,Extension is blocked with a message,No
+VR-015,Modify,Return the vehicle early,Medium,Positive,Active booking,1. Choose early return 2. Confirm,Return 1 day early,Booking is closed; refund or charge follows the policy,No
+VR-016,Cancel,Cancel before the free-cancellation deadline,High,Positive,Booking exists,1. Cancel the booking,-,Booking cancelled; full refund; email is sent,No
+VR-017,Cancel,Cancel after the free-cancellation deadline,High,Positive,Booking exists,1. Cancel the booking,-,Cancellation fee is applied as per policy,No
+VR-018,Status,Booking status changes through its life cycle,Medium,State,Booking exists,1. Follow a booking from reserved to active to returned,-,Statuses change in the right order and are visible to the customer and admin,No
+VR-019,Admin,Admin sees a new booking,Medium,Positive,Booking created,1. Open the admin portal bookings list,-,Booking appears with the correct customer name; vehicle; dates and amount,No
+VR-020,Mobile,Booking flow on a small screen,Medium,UI,Mobile device,1. Complete a search and booking on a phone,-,All steps usable; no cut-off buttons; keyboard does not hide fields,No
+VR-021,Booking,Security deposit is held and then released,High,Positive,Booking with a deposit,1. Pay the booking 2. Return the vehicle without damage,Test card,Deposit is held at pick-up and released after return within the stated time,No
+VR-022,Search,Pick-up and return times across time zones,Medium,Boundary,Locations in different time zones,1. Choose pick-up and return in different time zones,Two time zones,Times and the rental length shown match the local times; the price is computed correctly,No

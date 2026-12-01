@@ -1,0 +1,14 @@
+ID,Module,Title,Priority,Type,Preconditions,Steps,Test Data,Expected Result,Automated
+TC-LOGIN-001,Login,Valid user can log in,High,Positive,Login page open,1. Enter username 2. Enter password 3. Click Login,standard_user / secret_sauce,User lands on the Products page,Yes
+TC-LOGIN-002,Login,Locked-out user cannot log in,High,Negative,Login page open,1. Enter locked user 2. Enter password 3. Click Login,locked_out_user / secret_sauce,Error: user has been locked out,Yes
+TC-LOGIN-003,Login,Invalid username and password,High,Negative,Login page open,1. Enter wrong credentials 2. Click Login,wrong_user / wrong_password,Error: credentials do not match any user,Yes
+TC-LOGIN-004,Login,Empty username,Medium,Negative,Login page open,1. Leave username empty 2. Enter password 3. Click Login,- / secret_sauce,Error: Username is required,Yes
+TC-LOGIN-005,Login,Empty password,Medium,Negative,Login page open,1. Enter username 2. Leave password empty 3. Click Login,standard_user / -,Error: Password is required,Yes
+TC-LOGIN-006,Login,Password is masked,Low,UI,Login page open,1. Type in the password field,any,Characters are shown as dots,No
+TC-LOGIN-007,Login,Logout returns to login page,Medium,Positive,User logged in,1. Open menu 2. Click Logout,-,Login page is shown; using the browser Back button does not give access to the products page,Yes
+TC-LOGIN-008,Login,Direct access to products page without login,High,Security,Not logged in,1. Open the products page URL directly,-,User is redirected to login with an error message,No
+TC-LOGIN-009,Login,Username is case sensitive,Low,Negative,Login page open,1. Enter STANDARD_USER 2. Enter password 3. Click Login,STANDARD_USER / secret_sauce,Login fails with credentials error,No
+TC-LOGIN-010,Login,Leading/trailing spaces in username,Low,Boundary,Login page open,1. Enter username with a trailing space 2. Click Login,standard_user + trailing space / secret_sauce,Behaviour matches the requirement: login succeeds if spaces are trimmed or fails with a clear error,No
+TC-LOGIN-011,Login,Enter key submits the login form,Low,Usability,Login page open,1. Type valid credentials 2. Press Enter instead of clicking Login,standard_user / secret_sauce,User is logged in,No
+TC-LOGIN-012,Login,Special characters and SQL text in the username,Medium,Security,Login page open,1. Enter ' OR '1'='1 in the username 2. Enter any password 3. Click Login,' OR '1'='1 / any,Login fails with the normal error message; no technical error or stack trace is shown,No
+TC-LOGIN-013,Login,Session survives a page refresh,Medium,Positive,User logged in,1. Refresh the products page,-,User stays logged in on the products page,No

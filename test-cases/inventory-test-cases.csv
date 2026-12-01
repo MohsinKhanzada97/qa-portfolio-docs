@@ -1,0 +1,8 @@
+ID,Module,Title,Priority,Type,Preconditions,Steps,Test Data,Expected Result,Automated
+TC-INV-001,Inventory,"Products page shows all products with name, price and image",High,Positive,User logged in,1. Open the products page,standard_user,"6 products shown; each has name, description, price, image and an Add to cart button",Yes (count only)
+TC-INV-002,Inventory,Default sort order is name A to Z,Medium,Positive,User logged in,1. Open the products page 2. Read the product names,-,Names are in ascending order and the sort box shows A to Z,No
+TC-INV-003,Inventory,Sort by price low to high,High,Positive,User logged in,1. Choose Price (low to high),-,Prices are in ascending order,Yes
+TC-INV-004,Inventory,Sort by price high to low,High,Positive,User logged in,1. Choose Price (high to low),-,Prices are in descending order,Yes
+TC-INV-005,Inventory,Open a product details page and add it to the cart,Medium,Positive,User logged in,1. Click a product name 2. Click Add to cart on the details page 3. Click Back to products,Backpack,Details match the list; cart badge shows 1; Back returns to the list with the item marked as added,No
+TC-INV-006,Inventory,Each product shows its own correct image,Low,UI,User logged in,1. Compare every product image with its name,-,Images load and match the product,No
+TC-INV-007,Inventory,Prices show two decimals and a currency symbol,Low,UI,User logged in,1. Read all prices on the list,-,"Format is consistent, for example $29.99",No
