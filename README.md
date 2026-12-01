@@ -2,7 +2,7 @@
 
 A collection of QA documents I use as templates and examples: test plan, test strategy, test cases, bug reports, and checklists for payments, subscriptions and role-based access.
 
-> All examples are **generic**. They use public practice sites ([Sauce Demo](https://www.saucedemo.com)) and Stripe's public **test mode** cards. The vehicle rental cases are a generic example based on common rental features. They contain no data from any employer or real product. Written with Claude's help and reviewed by me.
+> All examples are **generic**. They use public practice sites ([Sauce Demo](https://www.saucedemo.com)) and Stripe's public **test mode** cards. The vehicle rental cases are a generic example based on common rental features. They contain no data from any employer or real product. Written with Claude's help. I am reviewing and adapting it.
 
 ## Contents
 | Folder | What is inside |
